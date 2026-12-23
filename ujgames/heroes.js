@@ -1,6 +1,6 @@
 /* The heroes, drawn with the same code the game uses. */
 (function(){
-var PW=18,PH=26,SPEED=168,T=0,ctx=null,P=null,CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PW=18,PH=26,SPEED=168,T=0,ctx=null,P=null,TS=32,H=352,W=640,HALO=true,lvl=0,ele={on:true,x:0,dir:1,anim:0},CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rr(x,y,w,h,r){
   ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
 }
@@ -157,5 +157,57 @@ window.UJHero=function(c,k,on,t){
   ctx.fillStyle='#050405';ctx.fillRect(0,fy,w,14);ctx.fillStyle=k==='n'?'#8d8578':k==='g'?'#ffc21a':CHC[k].rim;ctx.fillRect(0,fy-1,w,2);
   P={x:-PW/2,y:-PH,vx:on&&!CALM?SPEED:0,vy:0,onGround:true,face:1,anim:k==='n'?T*2.2:T*7,gf:false};
   ctx.translate(w/2,fy-1);ctx.scale(z,z);drawPlayer(k);
+};
+function coinShape(x,y,r,a){
+  var w=Math.max(.16,Math.abs(Math.cos(a)));
+  ctx.fillStyle='#4a2600';ctx.beginPath();ctx.ellipse(x,y,r*w+1.4,r+1.4,0,0,6.283);ctx.fill();
+  ctx.fillStyle='#ffb80f';ctx.beginPath();ctx.ellipse(x,y,r*w,r,0,0,6.283);ctx.fill();
+  ctx.fillStyle='#ffe37a';ctx.beginPath();ctx.ellipse(x-r*.12*w,y-r*.12,r*.62*w,r*.62,0,0,6.283);ctx.fill();
+}
+function drawElephant(){
+  if(!ele.on)return;
+  ctx.save();
+  if(HALO){ctx.shadowColor='rgba(170,200,255,.8)';ctx.shadowBlur=7;}
+  if(ele.dir<0){ctx.translate(2*(ele.x+38),0);ctx.scale(-1,1);}
+  var ex=ele.x,gy=9*TS,sw=Math.sin(ele.anim)*7;
+  ctx.fillStyle='#040404';ctx.strokeStyle='#040404';ctx.lineCap='round';
+  ctx.lineWidth=9;ctx.beginPath();
+  [30,41,60,71].forEach(function(o,i){var s=(i%2?-1:1)*sw;ctx.moveTo(ex+o,gy-16);ctx.lineTo(ex+o+s,gy-1);});
+  ctx.stroke();
+  rr(ex+22,gy-48,56,34,14);ctx.fill();
+  ctx.beginPath();ctx.arc(ex+19,gy-34,16,0,6.283);ctx.fill();
+  ctx.beginPath();ctx.ellipse(ex+32,gy-36,9,14,0.1,0,6.283);ctx.fill();
+  ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(ex+8,gy-30);ctx.quadraticCurveTo(ex-8,gy-24,ex-2+Math.sin(ele.anim*.5)*3,gy-5);ctx.stroke();
+  ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ex+78,gy-40);ctx.lineTo(ex+84,gy-24);ctx.stroke();
+  if(lvl>=10){
+    ctx.shadowColor='#ff2a18';ctx.shadowBlur=10;ctx.fillStyle='#ff2e1a';ctx.beginPath();ctx.arc(ex+14,gy-38,3,0,6.283);ctx.fill();
+    ctx.fillStyle='#ffb0a0';ctx.beginPath();ctx.arc(ex+14,gy-38,1,0,6.283);ctx.fill();
+  }else{ctx.fillStyle='#fffff6';ctx.beginPath();ctx.arc(ex+14,gy-38,1.8,0,6.283);ctx.fill();}
+  ctx.restore();
+}
+
+/* The chase at the foot of the castle: four heroes run from the elephant, jumping every row of spikes. */
+window.UJRun=function(c,t){
+  T=t;var d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+  ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+  var z=w<700?1.55:2.2,U=w/z,G=h/z-16,off=t*112,gap=250,i,x,big=U>420;
+  ctx.scale(z,z);
+  ctx.fillStyle='#050405';ctx.fillRect(0,G,U,20);ctx.fillStyle='rgba(255,110,70,.55)';ctx.fillRect(0,G-.6,U,1.2);
+  ctx.strokeStyle='#050405';ctx.lineWidth=1.3;ctx.lineCap='round';ctx.beginPath();
+  for(i=0;i<U/6+2;i++){x=i*6-off%6;var q=Math.floor(off/6)+i,r=Math.sin(q*127.1)*43758.5;r-=Math.floor(r);ctx.moveTo(x,G);ctx.lineTo(x+(r-.5)*4,G-3-r*6);}
+  ctx.stroke();
+  var ex=big?U*.5-190:-6,hx=[],first=big?U*.5-60:U-128,step=big?46:32;for(i=0;i<4;i++)hx.push(first+i*step);
+  for(i=-1;i<U/gap+2;i++){
+    x=i*gap-off%gap+gap*.6;
+    if(x>ex+62&&x<U+20){ctx.fillStyle='#d8231f';for(var s=0;s<3;s++){ctx.beginPath();ctx.moveTo(x-12+s*8,G+.5);ctx.lineTo(x-8+s*8,G-17);ctx.lineTo(x-4+s*8,G+.5);ctx.fill();}}
+    for(var k=-1;k<2;k++){var cx=x+k*22;if(cx>hx[3]+8&&cx<U+12)coinShape(cx,G-46+Math.abs(k)*9,5.4,t*3.2+k);}
+  }
+  ctx.save();ctx.translate(0,G-9*TS);ele.x=ex;ele.anim=t*11;ele.dir=-1;drawElephant();ctx.restore();
+  ['g','n','b','r'].forEach(function(k,j){
+    var y=0,best=1e9;for(i=-1;i<U/gap+2;i++){x=i*gap-off%gap+gap*.6;if(Math.abs(x-hx[j])<Math.abs(best))best=x-hx[j];}
+    if(Math.abs(best)<38)y=34*(1-best*best/1444);
+    P={x:hx[j]-PW/2,y:G-PH-y,vx:CALM?0:SPEED,vy:0,onGround:y<=0,face:1,anim:(k==='n'?t*2.2:t*7)+j,gf:false};drawPlayer(k);
+  });
 };
 })();

@@ -52,7 +52,10 @@ nav a:hover{color:var(--bone)}
 @media(max-width:700px){nav{display:none}}
 
 /* hero */
-.hero{position:relative;padding-block:26px 58px;text-align:center;background:linear-gradient(rgba(6,4,6,.25),rgba(6,4,6,.35) 45%,var(--night) 98%),url(img/castle.jpg) 69% 0/cover no-repeat}
+.hero{position:relative;overflow:hidden;padding-block:26px 172px;text-align:center;background:linear-gradient(rgba(6,4,6,.2),rgba(6,4,6,.38) 55%,rgba(6,4,6,.12)),url(img/castle.jpg) 69% 0/cover no-repeat}
+.hero>.in{position:relative;z-index:2}
+#run{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:1}
+#em{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero img{width:min(290px,72vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 30px #000)}
 .cry{font:400 clamp(44px,11vw,80px)/1 var(--display);letter-spacing:.03em;margin:14px 0 0;text-shadow:0 3px 20px #000}
 :root[lang=si] .cry{font-size:clamp(25px,6.4vw,46px);margin-top:20px}
@@ -63,17 +66,19 @@ nav a:hover{color:var(--bone)}
 .play:active{transform:translateY(4px);box-shadow:0 1px 0 #a86a00}
 .play svg{width:18px;height:20px;flex:none}
 .hero small{display:block;margin-top:18px;color:#d5cbb9;font-size:14px;text-shadow:0 1px 6px #000}
-@media(min-width:900px){.hero{padding-block:34px 90px;background-position:50% 24%}.hero img{width:350px}}
+@media(min-width:900px){.hero{padding-block:24px 226px;background-position:50% 24%}#run{height:205px}.hero img{width:290px}}
 
 /* doors */
 .doors{background:var(--night)}
-.dstage{margin-top:28px;border:1px solid var(--line);background:linear-gradient(#1a0d12,#0c0709);padding:30px 10px 0;overflow:hidden}
+.dstage{margin-top:28px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,rgba(216,35,31,.38),transparent 62%),linear-gradient(#1a0d12,#0c0709);padding:30px 10px 0;overflow:hidden}
 .drow{display:flex;justify-content:center;gap:clamp(12px,6vw,72px);max-width:640px;margin:0 auto}
 .door{position:relative;flex:1;max-width:150px;min-width:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .door svg{display:block;width:100%;height:auto;overflow:hidden}
 .door .leaf{transform-origin:12px 50px;transition:transform .45s cubic-bezier(.3,.9,.4,1)}
 .door .light{opacity:0;transition:opacity .4s}
-.door:hover .wood{fill:#bd7a3a}
+.door:hover .wood,.door:focus-visible .wood{fill:#bd7a3a}
+.door:hover .leaf{transform:scaleX(.93)}
+.door.good:hover .leaf{transform:scaleX(.16)}
 .door .sp{transform:translateY(34px);transition:transform .09s ease-out}
 .door.bad .sp{transform:none}
 .door.bad{animation:shake .3s}
@@ -117,7 +122,8 @@ nav a:hover{color:var(--bone)}
 /* games */
 .shelf{background:var(--stone);border-top:1px solid var(--line)}
 .glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:28px}
-.g{display:flex;flex-direction:column;background:var(--night);border:1px solid var(--line)}
+.g{display:flex;flex-direction:column;background:var(--night);border:1px solid var(--line);transition:border-color .2s}
+.g:hover{border-color:#8a6a1c}
 .g .pic{aspect-ratio:16/9;background:#0b0709;display:grid;place-items:center;overflow:hidden;font:400 92px/1 var(--display);color:#4c3a3f}
 .g .pic img{width:100%;height:100%;object-fit:cover}
 .g .tx{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -147,7 +153,7 @@ footer a{padding-block:6px}
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="in">
+<div class="hero"><canvas id="em" aria-hidden="true"></canvas><canvas id="run" role="img" aria-label="Four heroes run from an elephant and jump over spikes"></canvas><div class="in">
   <h1 class="vh">MEMETRAP by UJ GAMES</h1>
   <img src="img/memetrap-logo.webp" width="640" height="642" alt="MEMETRAP. It's not only a joke. Use your brain.">
   <p class="cry" data-t="cry">Trust nothing.</p>
@@ -277,6 +283,20 @@ $('copy').addEventListener('click',function(){
   var b=this,done=function(){b.textContent=L('Copied','Copy වුණා');setTimeout(function(){b.textContent=L(EN.cp,SI.cp);},1600);},pick=function(){var r=document.createRange();r.selectNodeContents($('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);};
   if(navigator.clipboard)navigator.clipboard.writeText($('mail').textContent).then(done,pick);else pick();
 });
+
+/* the chase and the embers, only while the top of the page is on screen */
+var rn=$('run'),em=$('em'),top=false,E=[],CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(var q=0;q<42;q++)E.push([Math.random(),Math.random(),.25+Math.random()*.75,Math.random()*6.3]);
+function hero(ms){
+  var t=ms/1000,w=em.clientWidth,h=em.clientHeight,x;
+  UJRun(rn,t);
+  if(em.width!==w||em.height!==h){em.width=w;em.height=h;}
+  x=em.getContext('2d');x.clearRect(0,0,w,h);
+  E.forEach(function(e){var y=1-((e[1]+t*.045*e[2])%1),px=(e[0]+Math.sin(t*.6+e[3])*.012)*w,a=Math.sin(y*3.14)*e[2];x.fillStyle='rgba(255,'+(110+90*e[2]|0)+',60,'+a.toFixed(2)+')';x.beginPath();x.arc(px,y*h,1+e[2]*1.7,0,6.3);x.fill();});
+}
+function heroLoop(t){if(!top)return;hero(t);requestAnimationFrame(heroLoop);}
+hero(1450);addEventListener('resize',function(){hero(performance.now());});
+if(!CALM&&'IntersectionObserver'in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!top){top=true;requestAnimationFrame(heroLoop);}else if(!v)top=false;}).observe(rn.parentNode);
 
 /* the heroes run only while they are on screen */
 var cs=[].slice.call(document.querySelectorAll('canvas[data-k]')),seen=false;
