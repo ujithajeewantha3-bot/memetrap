@@ -23,6 +23,10 @@ const on = async (w, h, size, bg) => sharp({ create: { width: w, height: h, chan
     fs.writeFileSync(p, await on(w, h, Math.min(w, h) * 0.55, BG));
   }
   fs.writeFileSync(path.join(__dirname, 'icon-512.png'), await on(512, 512, 480, BG));
+  // the save stays on the phone: no copy through backup tools
+  const mf = path.join(__dirname, 'android/app/src/main/AndroidManifest.xml'), mx = fs.readFileSync(mf, 'utf8');
+  if (!mx.includes('android:allowBackup="true"')) throw new Error('allowBackup not found in the manifest');
+  fs.writeFileSync(mf, mx.replace('android:allowBackup="true"', 'android:allowBackup="false"'));
   // versionCode has to grow with every upload, so it follows the build number
   const g = path.join(__dirname, 'android/app/build.gradle'), n = process.env.GITHUB_RUN_NUMBER || '1';
   fs.writeFileSync(g, fs.readFileSync(g, 'utf8').replace(/versionCode \d+/, 'versionCode ' + n).replace(/versionName "[^"]*"/, `versionName "1.0.${n}"`));
