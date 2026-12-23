@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="si"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nHlKjlF7u2dtooXf+r1Wk4ei5iR97jVzkd61szNfb90=' 'sha256-/UZlhDt2t5jzAW6XbRee586F+CmAloKZvQ2uqqRvC0w=' 'sha256-V4KVyetKm6dXREiiNYAg2ilNtjcT8zduVYtZIx1cKhs=' 'sha256-dmTdBPPNrdmKc7JreSJrybKeh8t/4z2j0Fbb+UZ0kDc=' 'sha256-el/5cKQhRWloA6YBJY2mZFHthrlHbJw1PKl5ta1vcbU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self' data:; connect-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nHlKjlF7u2dtooXf+r1Wk4ei5iR97jVzkd61szNfb90=' 'sha256-/UZlhDt2t5jzAW6XbRee586F+CmAloKZvQ2uqqRvC0w=' 'sha256-V4KVyetKm6dXREiiNYAg2ilNtjcT8zduVYtZIx1cKhs=' 'sha256-dmTdBPPNrdmKc7JreSJrybKeh8t/4z2j0Fbb+UZ0kDc=' 'sha256-Qji8ZdAis9+fR2uZzI2twzm6zftcFrCDCxuT7EvCACg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self' data:; connect-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#050a18">
 <meta name="referrer" content="no-referrer">
@@ -527,10 +527,27 @@ var state='title',lvl=0,deaths=0,stateT=0,T=0,dodged=false,tt=null;
 
 /* ---------- audio ---------- */
 var AC=null;
+var acDead=false,acWait=700,acChk=0;
+function newAC(){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}
+function resumeAC(){try{var p=AC.resume();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+/* tap=true only inside a real tap or key press: iPhones let sound start again only there */
+function wakeAudio(tap){
+  if(!AC||document.hidden)return;
+  if(tap&&acDead){try{var o=AC.close();if(o&&o.catch)o.catch(function(){});}catch(e){}voiceSrc=null;acDead=false;acWait=Math.min(acWait*2,6000);try{newAC();for(var k in CLIPS)if(!BUF[k]){clipsLoading=false;loadClips();break;}}catch(e){}}
+  if(AC.state!=='running')resumeAC();
+}
+/* is the sound clock really moving? if not, the next tap builds a fresh one */
+function checkAudio(){
+  if(!AC||acChk)return;var a=AC,t=a.currentTime;
+  acChk=setTimeout(function(){acChk=0;if(a!==AC||document.hidden)return;if(a.currentTime===t)acDead=true;else{acDead=false;acWait=700;}},acWait);
+}
+function backAudio(){if(document.hidden){clearTimeout(acChk);acChk=0;return;}wakeAudio(false);checkAudio();}
+document.addEventListener('visibilitychange',backAudio);window.addEventListener('pageshow',backAudio);window.addEventListener('focus',backAudio);
+['touchend','pointerup','click','keydown'].forEach(function(n){document.addEventListener(n,function(){if(!AC)return;var bad=acDead||AC.state!=='running';wakeAudio(true);if(bad)checkAudio();},{capture:true,passive:true});});
 function audio(){
   try{
     if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}
-    if(AC&&AC.state==='suspended')AC.resume();
+    wakeAudio(false);
     loadClips();
   }catch(e){}
 }
