@@ -1,4 +1,5 @@
-/* The heroes, drawn with the same code the game uses. */
+/* Made from the game by site_sync.py: the heroes are drawn with the same code the game uses. */
+window.UJPRICE={b:1500,r:3000};
 (function(){
 var PW=18,PH=26,SPEED=168,T=0,ctx=null,P=null,TS=32,H=352,W=640,HALO=true,lvl=0,ele={on:true,x:0,dir:1,anim:0},CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rr(x,y,w,h,r){
@@ -149,15 +150,6 @@ function drawPlayer(kind){
   ctx.fillStyle='#050505';ctx.beginPath();ctx.arc(3.5,-PH+8,.8,0,6.283);ctx.fill();
   ctx.restore();
 }
-window.UJHero=function(c,k,on,t){
-  T=t;var d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
-  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
-  ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
-  var fy=h-14,z=Math.min((h-18)/48,w/62);
-  ctx.fillStyle='#050405';ctx.fillRect(0,fy,w,14);ctx.fillStyle=k==='n'?'#8d8578':k==='g'?'#ffc21a':CHC[k].rim;ctx.fillRect(0,fy-1,w,2);
-  P={x:-PW/2,y:-PH,vx:on&&!CALM?SPEED:0,vy:0,onGround:true,face:1,anim:k==='n'?T*2.2:T*7,gf:false};
-  ctx.translate(w/2,fy-1);ctx.scale(z,z);drawPlayer(k);
-};
 function coinShape(x,y,r,a){
   var w=Math.max(.16,Math.abs(Math.cos(a)));
   ctx.fillStyle='#4a2600';ctx.beginPath();ctx.ellipse(x,y,r*w+1.4,r+1.4,0,0,6.283);ctx.fill();
@@ -185,7 +177,15 @@ function drawElephant(){
   }else{ctx.fillStyle='#fffff6';ctx.beginPath();ctx.arc(ex+14,gy-38,1.8,0,6.283);ctx.fill();}
   ctx.restore();
 }
-
+window.UJHero=function(c,k,on,t){
+  T=t;var d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+  ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+  var fy=h-14,z=Math.min((h-18)/48,w/62);
+  ctx.fillStyle='#050405';ctx.fillRect(0,fy,w,14);ctx.fillStyle=k==='n'?'#8d8578':k==='g'?'#ffc21a':CHC[k].rim;ctx.fillRect(0,fy-1,w,2);
+  P={x:-PW/2,y:-PH,vx:on&&!CALM?SPEED:0,vy:0,onGround:true,face:1,anim:k==='n'?T*2.2:T*7,gf:false};
+  ctx.translate(w/2,fy-1);ctx.scale(z,z);drawPlayer(k);
+};
 /* The chase at the foot of the castle: four heroes run from the elephant, jumping every row of spikes. */
 window.UJRun=function(c,t){
   T=t;var d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;

@@ -189,7 +189,7 @@ footer a{padding-block:6px}
 
 <section id="characters"><div class="in">
   <h2 data-t="ch">Collect coins, change your face</h2>
-  <p class="lead" data-t="cl">There are five coins in every level. Dying does not lose them.</p>
+  <p class="lead" data-t="cl">There are five coins in every level. Some of them are bait.</p>
   <div class="cast">
     <div><canvas data-k="n" role="img" aria-label="The normal hero"></canvas><h3>Normal</h3><p data-t="p1">Yours from the start</p></div>
     <div><canvas data-k="b" role="img" aria-label="Blue Fire, a black figure in blue flames"></canvas><h3>Blue Fire</h3><p data-t="p2">1,500 coins</p></div>
@@ -220,7 +220,7 @@ var $=function(i){return document.getElementById(i);},LANG='en';
 var SI={n1:'Games',n2:'චරිත',n3:'අපි ගැන',cry:'කිසිම දෙයක් විශ්වාස කරන්න එපා.',d:'හැංගිච්ච කටු, හොර දොරවල්, හිනා යන මරණ. Levels 50ක්.',play:'නොමිලේ ගහන්න',how:'Phone එකේ හරි computer එකේ හරි කෙළින්ම open වෙනවා. Android app එක ඉක්මනින් එනවා.',
 dh:'දොරවල් තුනයි. ඇත්ත එකයි.',dl:'Game එකෙන් මිනිස්සුන්ට කරන දේ පොඩ්ඩක් බලන්න. එකක් තෝරන්නකෝ.',
 sh:'රෑට ලංකාව',sl:'Levels දහයෙන් දහයට රෑ වෙන තැනකට යනවා.',c1:'කොළඹ. අලියා නවතින්නේ නෑ.',c2:'සීගිරිය. බිම ලිස්සනවා.',c3:'ගාලු කොටුව. ඔළුව බලාගන්න.',c4:'ඇල්ලේ පාලම. කියත් තුනයි, බිම එකයි.',c5:'දකුණු වෙරළ. දැන් ඉන්නේ සිවිලිමේ.',
-th:'Levels පහෙන් පහට මැරෙන්න අලුත් විදියක්',ch:'Coins එකතු කරලා චරිතය මාරු කරන්න',cl:'හැම level එකකම coins පහක් තියෙනවා. මැරුණත් ඒවා නැති වෙන්නේ නෑ.',p1:'මුල ඉඳන්ම ඔයාගේ',p2:'Coins 1,500',p3:'Coins 3,000',p4:'Premium, ඉක්මනින් එනවා',
+th:'Levels පහෙන් පහට මැරෙන්න අලුත් විදියක්',ch:'Coins එකතු කරලා චරිතය මාරු කරන්න',cl:'හැම level එකකම coins පහක් තියෙනවා. සමහර ඒවා ඇමක්.',p1:'මුල ඉඳන්ම ඔයාගේ',p2:'Coins 1,500',p3:'Coins 3,000',p4:'Premium, ඉක්මනින් එනවා',
 gh:'Games',ah:'මේවා හදන්නේ කවුද',al:'UJ GAMES කියන්නේ ලංකාවේ තනි කෙනෙක්ගේ studio එකක්. පරදින එකත් හිනා යන පොඩි games හදන්නේ Ujitha Jeewantha.',kh:'මොනවා හරි කියන්න',kl:'අවුලක් දැක්කද, නැත්නම් දිනන්නම බැරි level එකක් හම්බුණාද? මෙතනට ලියන්න.',cp:'Copy කරන්න',pp:'Privacy Policy'};
 var EN={};document.querySelectorAll('[data-t]').forEach(function(e){EN[e.dataset.t]=e.textContent;});
 function L(en,si){return LANG==='si'?si:en;}
@@ -256,6 +256,7 @@ deal();
 function fill(){
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=LANG==='si'?SI[e.dataset.t]:EN[e.dataset.t];});
+  ['b','r'].forEach(function(k,i){document.querySelector('[data-t=p'+(i+2)+']').textContent=L(UJPRICE[k].toLocaleString('en')+' coins','Coins '+UJPRICE[k].toLocaleString('en'));}); /* prices come from the game itself */
   $('lang').textContent=LANG==='si'?'English':'සිංහල';$('lang').lang=LANG==='si'?'en':'si';
   $('lad').innerHTML='';ST.forEach(function(s){var li=document.createElement('li');[['i',s[0]],['b',L(s[1],s[3])],['span',L(s[2],s[4])]].forEach(function(p){var e=document.createElement(p[0]);e.textContent=p[1];li.appendChild(e);});$('lad').appendChild(li);});
   $('glist').innerHTML='';window.GAMES.forEach(function(g){
