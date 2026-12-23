@@ -40,5 +40,8 @@ const bridge = `<script>
 const end = html.lastIndexOf('</body>');
 if (end < 0) throw new Error('no </body> in index.html');
 html = html.slice(0, end) + bridge + html.slice(end);
+// the app adds its own bridge script, so here inline scripts are allowed; outside servers stay blocked
+if (!/script-src [^;]*;/.test(html)) throw new Error('no security policy in index.html');
+html = html.replace(/script-src [^;]*;/, "script-src 'self' 'unsafe-inline';");
 fs.writeFileSync(path.join(www, 'index.html'), html);
 console.log('www ready', (html.length / 1e6).toFixed(1) + ' MB,', fonts.length, 'fonts');
