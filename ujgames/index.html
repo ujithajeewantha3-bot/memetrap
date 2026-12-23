@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UJ GAMES</title>
+<meta name="description" content="Small, funny, difficult games from Sri Lanka. Play MEMETRAP free in your browser: 50 levels of hidden spikes, fake doors and very silly deaths.">
+<meta name="theme-color" content="#060406">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UJ GAMES: play MEMETRAP free">
+<meta property="og:description" content="Trust nothing. 50 levels of hidden spikes, fake doors and very silly deaths.">
+<meta property="og:url" content="https://ujithajeewantha3-bot.github.io/memetrap/ujgames/">
+<meta property="og:image" content="https://ujithajeewantha3-bot.github.io/memetrap/ujgames/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+Sinhala:wght@700&display=swap">
+<style>
+/* Layout: the castle opens the page, then the site itself tries to trick you with three doors, then the ten deaths as a ladder. */
+:root{
+  --night:#060406;--stone:#130d10;--bone:#ebe3d2;--ash:#a89d8c;--blood:#d8231f;--gold:#ffc21a;--line:#33262a;
+  --display:'Bebas Neue','Noto Serif Sinhala',Impact,sans-serif;
+  --body:'Noto Sans Sinhala',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--bone);font:16px/1.65 var(--body);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:64px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.05;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:clamp(38px,8vw,60px)}
+:root[lang=si] h2,:root[lang=si] .cry{font-family:'Noto Serif Sinhala',serif;font-weight:700;letter-spacing:0;line-height:1.3}
+:root[lang=si] h2{font-size:clamp(27px,6vw,42px)}
+.lead{max-width:58ch;color:var(--ash);margin:12px 0 0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(6,4,6,.93);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .in{display:flex;align-items:center;gap:20px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;font:400 27px/1 var(--display);letter-spacing:.08em;text-decoration:none;margin-right:auto;padding-block:8px}
+.mark svg{width:26px;height:32px}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;color:var(--ash);font-size:15px;padding:10px 0}
+nav a:hover{color:var(--bone)}
+.lang{font:600 14px/1 var(--body);color:var(--bone);background:none;border:1px solid #57464b;border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer}
+.lang:hover{border-color:var(--gold)}
+@media(max-width:700px){nav{display:none}}
+
+/* hero */
+.hero{position:relative;padding-block:26px 58px;text-align:center;background:linear-gradient(rgba(6,4,6,.25),rgba(6,4,6,.35) 45%,var(--night) 98%),url(img/castle.jpg) 69% 0/cover no-repeat}
+.hero img{width:min(290px,72vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 30px #000)}
+.cry{font:400 clamp(44px,11vw,80px)/1 var(--display);letter-spacing:.03em;margin:14px 0 0;text-shadow:0 3px 20px #000}
+:root[lang=si] .cry{font-size:clamp(25px,6.4vw,46px);margin-top:20px}
+.hero p.d{max-width:38ch;margin:12px auto 0;font-size:17px;text-shadow:0 1px 10px #000,0 0 3px #000}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin-top:24px;padding:6px 40px;border-radius:6px;background:var(--gold);color:#180c00;font:400 30px/1 var(--display);letter-spacing:.06em;text-decoration:none;box-shadow:0 5px 0 #a86a00;transition:transform .1s,box-shadow .1s}
+:root[lang=si] .play{font-family:var(--body);font-weight:600;font-size:21px;letter-spacing:0}
+.play:hover{background:#ffd050}
+.play:active{transform:translateY(4px);box-shadow:0 1px 0 #a86a00}
+.play svg{width:18px;height:20px;flex:none}
+.hero small{display:block;margin-top:18px;color:#d5cbb9;font-size:14px;text-shadow:0 1px 6px #000}
+@media(min-width:900px){.hero{padding-block:34px 90px;background-position:50% 24%}.hero img{width:350px}}
+
+/* doors */
+.doors{background:var(--night)}
+.dstage{margin-top:28px;border:1px solid var(--line);background:linear-gradient(#1a0d12,#0c0709);padding:30px 10px 0;overflow:hidden}
+.drow{display:flex;justify-content:center;gap:clamp(12px,6vw,72px);max-width:640px;margin:0 auto}
+.door{position:relative;flex:1;max-width:150px;min-width:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.door svg{display:block;width:100%;height:auto;overflow:hidden}
+.door .leaf{transform-origin:12px 50px;transition:transform .45s cubic-bezier(.3,.9,.4,1)}
+.door .light{opacity:0;transition:opacity .4s}
+.door:hover .wood{fill:#bd7a3a}
+.door .sp{transform:translateY(34px);transition:transform .09s ease-out}
+.door.bad .sp{transform:none}
+.door.bad{animation:shake .3s}
+.door.good .leaf{transform:scaleX(.16)}
+.door.good .light{opacity:1}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.dground{height:20px;background:#050405;border-top:2px solid #4c3a3f;margin:0 -10px}
+.dsay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:60px;margin-top:14px}
+.dsay p{margin:0;flex:1 1 240px}
+.dsay b{font:400 24px/1 var(--display);letter-spacing:.05em;color:var(--blood);white-space:nowrap}
+.dsay a{color:var(--gold);font-weight:600}
+
+/* gallery */
+.shots{padding-block:0 64px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:12px;scrollbar-color:#57464b transparent}
+.strip figure{flex:0 0 min(86%,760px);min-width:0;margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);background:var(--stone)}
+.strip figcaption{color:var(--ash);font-size:14px;padding-top:8px}
+.arrows{display:flex;gap:10px;margin-top:8px}
+.arrows button{width:48px;height:48px;border:1px solid #57464b;border-radius:4px;background:none;color:var(--bone);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ten deaths */
+.deaths{background:var(--stone);border-block:1px solid var(--line)}
+.lad{list-style:none;margin:28px 0 0;padding:0}
+.lad li{display:grid;grid-template-columns:76px 1fr;gap:2px 18px;padding:15px 0;border-top:1px solid var(--line)}
+.lad li:first-child{border-top:0}
+.lad i{font:400 25px/1.3 var(--display);font-style:normal;color:var(--blood);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.lad b{font-weight:600;font-size:17px}
+.lad span{grid-column:2;color:var(--ash);font-size:15px}
+@media(min-width:800px){.lad{columns:2;column-gap:64px}.lad li{break-inside:avoid}.lad li:nth-child(6){border-top-color:transparent}}
+
+/* heroes */
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:28px}
+.cast div{min-width:0}
+.cast canvas{display:block;width:100%;height:168px}
+.cast h3{font-size:25px;margin-top:12px}
+.cast p{margin:3px 0 0;color:var(--ash);font-size:15px}
+@media(min-width:800px){.cast{grid-template-columns:repeat(4,1fr);gap:22px}.cast canvas{height:210px}}
+
+/* games */
+.shelf{background:var(--stone);border-top:1px solid var(--line)}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:28px}
+.g{display:flex;flex-direction:column;background:var(--night);border:1px solid var(--line)}
+.g .pic{aspect-ratio:16/9;background:#0b0709;display:grid;place-items:center;overflow:hidden;font:400 92px/1 var(--display);color:#4c3a3f}
+.g .pic img{width:100%;height:100%;object-fit:cover}
+.g .tx{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.g h3{font-size:31px}
+.g p{margin:0;color:var(--ash)}
+.g .go{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:5px;background:var(--gold);color:#180c00;font-weight:600;text-decoration:none}
+.g .go:hover{background:#ffd050}
+.g .tx p+.go{margin-top:14px}
+
+/* about, contact */
+.two{display:grid;gap:44px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr;gap:64px}}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.mail code{font:600 16px/1.4 var(--body);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.mail button{min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:4px;background:none;color:var(--gold);font:600 14px/1 var(--body);cursor:pointer}
+footer{border-top:1px solid var(--line);color:var(--ash);font-size:14px;padding-block:26px calc(30px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+footer a{padding-block:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door,.door *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="mark" href="#top"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 26V13a11 11 0 0 1 22 0v13z" fill="#a9692f"/><path d="M13 4v22M2 17h22" stroke="#5c3416" stroke-width="1.6"/><circle cx="17.5" cy="19.5" r="1.6" fill="#ffc21a"/><path d="M1 32l3-8 3 8 3-8 3 8 3-8 3 8 3-8 3 8z" fill="#d8231f"/></svg>UJ GAMES</a>
+  <nav><a href="#games" data-t="n1">Games</a><a href="#characters" data-t="n2">Characters</a><a href="#about" data-t="n3">About</a></nav>
+  <button class="lang" id="lang" type="button">සිංහල</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="in">
+  <h1 class="vh">MEMETRAP by UJ GAMES</h1>
+  <img src="img/memetrap-logo.webp" width="640" height="642" alt="MEMETRAP. It's not only a joke. Use your brain.">
+  <p class="cry" data-t="cry">Trust nothing.</p>
+  <p class="d" data-t="d">50 levels of hidden spikes, fake doors and very silly deaths.</p>
+  <a class="play" href="https://ujithajeewantha3-bot.github.io/memetrap/"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1v18l16-9z" fill="currentColor"/></svg><span data-t="play">Play free</span></a>
+  <small data-t="how">Opens in your browser, on phone or computer. The Android app is coming soon.</small>
+</div></div>
+
+<section class="doors"><div class="in">
+  <h2 data-t="dh">Three doors. One is real.</h2>
+  <p class="lead" data-t="dl">A small sample of what the game does to people. Go on, pick one.</p>
+  <div class="dstage"><div class="drow" id="drow"></div><div class="dground"></div></div>
+  <div class="dsay"><p id="dmsg" role="status"></p><b id="dcount"></b></div>
+</div></section>
+
+<section class="shots" aria-label="Screenshots"><div class="in">
+  <h2 data-t="sh">Sri Lanka, after dark</h2>
+  <p class="lead" data-t="sl">Every ten levels the night moves somewhere else.</p>
+  <div class="strip" id="strip" tabindex="0">
+    <figure><img src="img/elephant.jpg" width="1280" height="720" alt="The hero jumps over a charging elephant in front of the Lotus Tower"><figcaption data-t="c1">Colombo. The elephant does not stop.</figcaption></figure>
+    <figure><img src="img/sigiriya.jpg" width="1280" height="720" loading="lazy" alt="The Red Evil Fire hero near spikes below Sigiriya rock"><figcaption data-t="c2">Sigiriya. The ground slides.</figcaption></figure>
+    <figure><img src="img/crusher.jpg" width="1280" height="720" loading="lazy" alt="The Blue Fire hero between two stone crushers at Galle Fort"><figcaption data-t="c3">Galle Fort. Watch your head.</figcaption></figure>
+    <figure><img src="img/saws.jpg" width="1280" height="720" loading="lazy" alt="Three saws and spikes under the Nine Arch Bridge"><figcaption data-t="c4">The bridge at Ella. Three saws, one floor.</figcaption></figure>
+    <figure><img src="img/beach.jpg" width="1280" height="720" loading="lazy" alt="The hero walks upside down above the sea beside stilt fishermen"><figcaption data-t="c5">The south coast. You are on the ceiling now.</figcaption></figure>
+  </div>
+  <div class="arrows"><button type="button" id="pv" aria-label="Previous picture"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 3l-7 7 7 7"/></svg></button><button type="button" id="nx" aria-label="Next picture"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 3l7 7-7 7"/></svg></button></div>
+</div></section>
+
+<section class="deaths"><div class="in">
+  <h2 data-t="th">A new way to die every five levels</h2>
+  <ol class="lad" id="lad"></ol>
+</div></section>
+
+<section id="characters"><div class="in">
+  <h2 data-t="ch">Collect coins, change your face</h2>
+  <p class="lead" data-t="cl">There are five coins in every level. Dying does not lose them.</p>
+  <div class="cast">
+    <div><canvas data-k="n" role="img" aria-label="The normal hero"></canvas><h3>Normal</h3><p data-t="p1">Yours from the start</p></div>
+    <div><canvas data-k="b" role="img" aria-label="Blue Fire, a black figure in blue flames"></canvas><h3>Blue Fire</h3><p data-t="p2">1,500 coins</p></div>
+    <div><canvas data-k="r" role="img" aria-label="Red Evil Fire, a horned black figure in red flames"></canvas><h3>Red Evil Fire</h3><p data-t="p3">3,000 coins</p></div>
+    <div><canvas data-k="g" role="img" aria-label="Manthri Thuma, a round cartoon politician in white with a red shawl"></canvas><h3>Manthri Thuma</h3><p data-t="p4">Premium, coming soon</p></div>
+  </div>
+</div></section>
+
+<section class="shelf" id="games"><div class="in">
+  <h2 data-t="gh">Games</h2>
+  <div class="glist" id="glist"></div>
+</div></section>
+
+<section id="about"><div class="in two">
+  <div><h2 data-t="ah">Who makes these</h2><p class="lead" data-t="al">UJ GAMES is a one-person studio in Sri Lanka. Ujitha Jeewantha makes small games that are funny to lose.</p></div>
+  <div><h2 data-t="kh">Say something</h2><p class="lead" data-t="kl">Found a bug, or a level that broke you? Write here.</p>
+    <div class="mail"><code id="mail">ujithajeewantha3@gmail.com</code><button type="button" id="copy" data-t="cp">Copy</button></div></div>
+</div></section>
+</main>
+
+<footer><div class="in"><span>© 2026 UJ GAMES. Created by Ujitha Jeewantha</span><a href="../privacy.html" data-t="pp">Privacy Policy</a></div></footer>
+
+<script src="games.js"></script>
+<script src="heroes.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},LANG='en';
+var SI={n1:'Games',n2:'චරිත',n3:'අපි ගැන',cry:'කිසිම දෙයක් විශ්වාස කරන්න එපා.',d:'හැංගිච්ච කටු, හොර දොරවල්, හිනා යන මරණ. Levels 50ක්.',play:'නොමිලේ ගහන්න',how:'Phone එකේ හරි computer එකේ හරි කෙළින්ම open වෙනවා. Android app එක ඉක්මනින් එනවා.',
+dh:'දොරවල් තුනයි. ඇත්ත එකයි.',dl:'Game එකෙන් මිනිස්සුන්ට කරන දේ පොඩ්ඩක් බලන්න. එකක් තෝරන්නකෝ.',
+sh:'රෑට ලංකාව',sl:'Levels දහයෙන් දහයට රෑ වෙන තැනකට යනවා.',c1:'කොළඹ. අලියා නවතින්නේ නෑ.',c2:'සීගිරිය. බිම ලිස්සනවා.',c3:'ගාලු කොටුව. ඔළුව බලාගන්න.',c4:'ඇල්ලේ පාලම. කියත් තුනයි, බිම එකයි.',c5:'දකුණු වෙරළ. දැන් ඉන්නේ සිවිලිමේ.',
+th:'Levels පහෙන් පහට මැරෙන්න අලුත් විදියක්',ch:'Coins එකතු කරලා චරිතය මාරු කරන්න',cl:'හැම level එකකම coins පහක් තියෙනවා. මැරුණත් ඒවා නැති වෙන්නේ නෑ.',p1:'මුල ඉඳන්ම ඔයාගේ',p2:'Coins 1,500',p3:'Coins 3,000',p4:'Premium, ඉක්මනින් එනවා',
+gh:'Games',ah:'මේවා හදන්නේ කවුද',al:'UJ GAMES කියන්නේ ලංකාවේ තනි කෙනෙක්ගේ studio එකක්. පරදින එකත් හිනා යන පොඩි games හදන්නේ Ujitha Jeewantha.',kh:'මොනවා හරි කියන්න',kl:'අවුලක් දැක්කද, නැත්නම් දිනන්නම බැරි level එකක් හම්බුණාද? මෙතනට ලියන්න.',cp:'Copy කරන්න',pp:'Privacy Policy'};
+var EN={};document.querySelectorAll('[data-t]').forEach(function(e){EN[e.dataset.t]=e.textContent;});
+function L(en,si){return LANG==='si'?si:en;}
+
+/* ten stages of the game, in order */
+var ST=[['1–5','Holes and spikes','They wait until you are close.','වළවල් සහ කටු','ඔයා ළං වෙනකම් හැංගිලා ඉන්නවා.'],['6–10','Fake doors','The exit is not the exit.','හොර දොරවල්','දොර ඇත්ත දොර නෙවෙයි.'],['11–15','Sliding ground','The floor has its own plans.','ලිස්සන බිම','බිම යන්නේ ඒකට ඕන පැත්තට.'],['16–20','Running spikes','Now they come to you.','දුවන කටු','දැන් කටු එන්නේ ඔයා ළඟට.'],['21–25','Reversed controls','Left is right.','මාරු වෙන controls','වම තමයි දකුණ.'],['26–30','Crushers','Stone, from above, quickly.','යකඩ කුට්ටි','උඩින් එනවා, හයියෙන්.'],['31–35','Saws','They never get tired.','කියත්','ඒවට මහන්සි නෑ.'],['36–40','Springs','Up is easy. Down is not.','Springs','උඩ යන එක ලේසියි. බහින එක තමයි.'],['41–45','Ceiling walk','You fall upwards.','සිවිලිමේ ඇවිදීම','වැටෙන්නේ උඩට.'],['46–50','The other side','Leave on the right, arrive on the left.','අනිත් පැත්ත','දකුණෙන් යනවා, වමෙන් එනවා.']];
+
+/* three doors */
+var dead=0,open=false,real=0,lock=false,row=$('drow'),said=null;
+var BAD=[['That door was mostly spikes.','ඒ දොරේ තිබුණේ කටු විතරයි.'],['It looked so honest, too.','බලද්දී නම් හොඳ දොරක් වගේ.'],['You trusted a door.','ඔයා දොරක් විශ්වාස කළා නේද.'],['The doors have moved, by the way.','ආ, දොරවල් තැන් මාරු කළා.']];
+function doorSVG(){return '<svg viewBox="0 0 100 116" aria-hidden="true"><path d="M12 116V50a38 38 0 0 1 76 0v66z" fill="#050405"/><path class="light" d="M18 116V50a32 32 0 0 1 64 0v66z" fill="#ffe9ad"/><g class="leaf"><path class="wood" d="M18 116V50a32 32 0 0 1 64 0v66z" fill="#a9692f"/><path d="M50 19v97M18 66h64" stroke="#5c3416" stroke-width="3.4"/><circle cx="64" cy="74" r="4.4" fill="#ffc21a"/></g><g class="sp"><path d="M8 117l10.500-32 10.500 32 10.500-32 10.500 32 10.500-32 10.500 32 10.500-32 10.500 32z" fill="#d8231f"/></g></svg>';}
+function deal(){real=Math.floor(Math.random()*3);}
+function say(){
+  $('dmsg').innerHTML='';
+  if(open){$('dmsg').textContent=L('This one is real. ','මේක නම් ඇත්ත. ');var a=document.createElement('a');a.href='https://ujithajeewantha3-bot.github.io/memetrap/';a.textContent=L('Go through it','ඇතුළට යමු');$('dmsg').appendChild(a);}
+  else if(said)$('dmsg').textContent=L(said[0],said[1]);
+  $('dcount').textContent=dead?L('DEATHS ','මරණ ')+dead:'';
+  [].forEach.call(row.children,function(b,i){b.setAttribute('aria-label',L('Door ','දොර ')+(i+1));});
+}
+for(var i=0;i<3;i++)(function(i){
+  var b=document.createElement('button');b.type='button';b.className='door';b.innerHTML=doorSVG();
+  b.addEventListener('click',function(){
+    if(lock)return;
+    if(open){open=false;said=null;dead=0;[].forEach.call(row.children,function(x){x.classList.remove('good');});deal();say();return;}
+    if(i===real||dead>=5){open=true;b.classList.add('good');say();return;}
+    dead++;said=BAD[(dead-1)%BAD.length];lock=true;b.classList.add('bad');say();
+    setTimeout(function(){b.classList.remove('bad');lock=false;deal();},950);
+  });
+  row.appendChild(b);
+})(i);
+deal();
+
+function fill(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=LANG==='si'?SI[e.dataset.t]:EN[e.dataset.t];});
+  $('lang').textContent=LANG==='si'?'English':'සිංහල';$('lang').lang=LANG==='si'?'en':'si';
+  $('lad').innerHTML='';ST.forEach(function(s){var li=document.createElement('li');[['i',s[0]],['b',L(s[1],s[3])],['span',L(s[2],s[4])]].forEach(function(p){var e=document.createElement(p[0]);e.textContent=p[1];li.appendChild(e);});$('lad').appendChild(li);});
+  $('glist').innerHTML='';window.GAMES.forEach(function(g){
+    var c=document.createElement('article'),p=document.createElement('div'),t=document.createElement('div'),h=document.createElement('h3'),d=document.createElement('p');
+    c.className='g';p.className='pic';t.className='tx';
+    if(g.image){var im=new Image();im.src=g.image;im.alt='';im.loading='lazy';p.appendChild(im);}else p.textContent='?';
+    h.textContent=g.status==='play'?g.title:L('Coming soon','ඉක්මනින් එනවා');d.textContent=L(g.en,g.si);t.appendChild(h);t.appendChild(d);
+    if(g.status==='play'){var a=document.createElement('a');a.className='go';a.href=g.link;a.textContent=L('Play '+g.title,g.title+' ගහන්න');t.appendChild(a);}
+    c.appendChild(p);c.appendChild(t);$('glist').appendChild(c);
+  });
+  say();
+}
+try{var sv=localStorage.getItem('uj.lang');}catch(e){}
+try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}
+LANG=sv==='si'||sv==='en'?sv:(tz==='Asia/Colombo'||/^si/i.test(navigator.language||''))?'si':'en';
+$('lang').addEventListener('click',function(){LANG=LANG==='si'?'en':'si';try{localStorage.setItem('uj.lang',LANG);}catch(e){}fill();});
+fill();
+
+/* gallery buttons */
+function move(d){var s=$('strip'),w=s.children[1].offsetLeft-s.children[0].offsetLeft;s.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+$('pv').addEventListener('click',function(){move(-1);});$('nx').addEventListener('click',function(){move(1);});
+$('strip').addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}});
+
+$('copy').addEventListener('click',function(){
+  var b=this,done=function(){b.textContent=L('Copied','Copy වුණා');setTimeout(function(){b.textContent=L(EN.cp,SI.cp);},1600);},pick=function(){var r=document.createRange();r.selectNodeContents($('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);};
+  if(navigator.clipboard)navigator.clipboard.writeText($('mail').textContent).then(done,pick);else pick();
+});
+
+/* the heroes run only while they are on screen */
+var cs=[].slice.call(document.querySelectorAll('canvas[data-k]')),seen=false;
+function draw(t){cs.forEach(function(c){UJHero(c,c.dataset.k,true,t/1000);});}
+function loop(t){if(!seen)return;draw(t);requestAnimationFrame(loop);}
+draw(400);addEventListener('resize',function(){draw(performance.now());});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!seen){seen=true;requestAnimationFrame(loop);}else if(!v)seen=false;}).observe(document.querySelector('.cast'));
+})();
+</script>
+</body>
+</html>
