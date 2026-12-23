@@ -1,0 +1,7 @@
+{
+  "appId": "com.ujithajeewantha.memetrap",
+  "appName": "MEMETRAP",
+  "webDir": "www",
+  "backgroundColor": "#060406",
+  "plugins": { "SystemBars": { "hidden": true, "initialViewportFitValueHint": "cover" } }
+}
