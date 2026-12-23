@@ -21,7 +21,7 @@ jobs:
       # the same test key every time, so a new test app installs over the old one
       - uses: actions/cache@v4
         with: { path: ~/.android/debug.keystore, key: debug-key-v1 }
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: node prepare.js
       - run: npx cap add android
       - run: node brand.js

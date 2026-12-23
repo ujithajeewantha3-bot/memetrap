@@ -2,3 +2,9 @@ node_modules/
 www/
 android/
 icon-512.png
+# signing keys and passwords never go into this public project
+*.jks
+*.keystore
+*.p12
+keystore.properties
+.env*

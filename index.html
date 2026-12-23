@@ -351,7 +351,7 @@ button,.scr,#menu{touch-action:manipulation;-webkit-tap-highlight-color:transpar
 'use strict';
 var TS=32,COLS=20,ROWS=11,W=COLS*TS,H=ROWS*TS;
 var LANG='si';function TR(si,en){return LANG==='en'?en:si;}
-var SND=true,MEME=false,PREM=false,TEST_UNLOCK=false; /* TEST_UNLOCK opens all 75 levels for the developer. Set to false before release. */
+var SND=true,MEME=false,PREM=false,PREVIEW=false,TEST_UNLOCK=false; /* PREVIEW: only the automatic tests turn this on. Until Google Play Billing confirms a purchase, Premium cannot be switched on in the public game. */ /* TEST_UNLOCK opens all 75 levels for the developer. Set to false before release. */
 function TOT(){return PREM?LEVELS.length:Math.min(50,LEVELS.length);}
 var PW=18,PH=26,SPEED=168,JUMP=560,GR=1800;
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
@@ -666,7 +666,7 @@ var GIFT=4000;
 function isOpen(i){return i<50?i<=SAVE.max:PREM&&i<=SAVE.pm;}
 function openNext(n){if(n<50)SAVE.max=Math.max(SAVE.max,n);else if(PREM)SAVE.pm=Math.max(SAVE.pm,n);}
 function premGift(){if(PREM&&!SAVE.gift){SAVE.gift=1;SAVE.coins+=GIFT;}}
-function setPrem(on){PREM=on;SAVE.testPrem=on;premGift();SAVE.ch=on?'g':curCh();if(!isOpen(SAVE.cur))SAVE.cur=SAVE.max;saveGame();}
+function setPrem(on){if(!PREVIEW)return;PREM=on;SAVE.testPrem=on;premGift();SAVE.ch=on?'g':curCh();if(!isOpen(SAVE.cur))SAVE.cur=SAVE.max;saveGame();}
 function advance(){
   openNext(Math.min(TOT()-1,lvl+1));saveGame();
   if(lvl+1>=TOT()){
@@ -1643,7 +1643,7 @@ var SAVE={max:0,done:{},deaths:0,sfx:true,memeOn:false,lang:'si',cur:0,coins:0,c
 try{var sv=JSON.parse(localStorage.getItem('memetrap.v1')||'null');if(sv&&typeof sv==='object'){SAVE.max=Math.min(49,Math.max(0,sv.max|0));SAVE.pm=Math.min(LEVELS.length-1,Math.max(50,sv.pm|0,sv.max|0));SAVE.gift=sv.gift?1:0;SAVE.testPrem=!!sv.testPrem;SAVE.memeOn=sv.memeOn===true;SAVE.lang=sv.lang==='en'?'en':'si';SAVE.done=sv.done||{};SAVE.deaths=sv.deaths|0;SAVE.sfx=sv.sfx!==false;SAVE.cur=Math.min(LEVELS.length-1,Math.max(0,sv.cur|0));SAVE.cm=sv.cm&&typeof sv.cm==='object'?sv.cm:{};SAVE.own=sv.own&&typeof sv.own==='object'?sv.own:{};SAVE.ch=CHN[sv.ch]?sv.ch:'n';
   /* players from before coins existed are paid for the levels they already won */
   if(typeof sv.coins==='number')SAVE.coins=Math.max(0,sv.coins|0);else for(var dk in SAVE.done)if(SAVE.done[dk])SAVE.coins+=FIRST;}}catch(e){}
-deaths=SAVE.deaths;SND=SAVE.sfx;MEME=SAVE.memeOn;LANG=SAVE.lang==='en'?'en':'si';PREM=!!SAVE.testPrem;if(TEST_UNLOCK){PREM=true;SAVE.max=49;SAVE.pm=LEVELS.length-1;}premGift();if(!isOpen(SAVE.cur))SAVE.cur=SAVE.max;
+deaths=SAVE.deaths;SND=SAVE.sfx;MEME=SAVE.memeOn;LANG=SAVE.lang==='en'?'en':'si';PREM=PREVIEW&&!!SAVE.testPrem;if(TEST_UNLOCK){PREM=true;SAVE.max=49;SAVE.pm=LEVELS.length-1;}premGift();if(!isOpen(SAVE.cur))SAVE.cur=SAVE.max;
 function saveGame(){try{localStorage.setItem('memetrap.v1',JSON.stringify(SAVE));}catch(e){}}
 var menuEl=document.getElementById('menu'),scrs={};
 ['splash','main','levels','chars','prem','set'].forEach(function(k){scrs[k]=document.getElementById('s-'+k);});
