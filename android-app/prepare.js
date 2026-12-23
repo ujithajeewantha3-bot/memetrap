@@ -30,7 +30,7 @@ const bridge = `<script>
   function menuOpen(){return $('menu').classList.contains('on');}
   App.addListener('backButton',function(){
     if(!menuOpen()){$('menuBtn').click();return;}
-    var back=document.querySelector('#s-levels.on #b-lback,#s-prem.on #b-pback,#s-set.on #b-sback');
+    var back=document.querySelector('#s-levels.on #b-lback,#s-chars.on #b-cback,#s-prem.on #b-pback,#s-set.on #b-sback');
     if(back)back.click();else App.exitApp();
   });
   App.addListener('appStateChange',function(s){if(!s.isActive&&!menuOpen())$('menuBtn').click();});
