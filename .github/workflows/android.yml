@@ -28,6 +28,7 @@ jobs:
       - run: npx cap add android
       - run: node brand.js
       - run: grep -q 'allowBackup="false"' android/app/src/main/AndroidManifest.xml
+      - run: "! grep -q external-path android/app/src/main/res/xml/file_paths.xml"
       - run: ./gradlew assembleDebug --no-daemon
         working-directory: android-app/android
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk MEMETRAP-test.apk

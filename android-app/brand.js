@@ -27,6 +27,10 @@ const on = async (w, h, size, bg) => sharp({ create: { width: w, height: h, chan
   const mf = path.join(__dirname, 'android/app/src/main/AndroidManifest.xml'), mx = fs.readFileSync(mf, 'utf8');
   if (!mx.includes('android:allowBackup="true"')) throw new Error('allowBackup not found in the manifest');
   fs.writeFileSync(mf, mx.replace('android:allowBackup="true"', 'android:allowBackup="false"'));
+  // the app never hands files to other apps, so the template's access to all of shared storage is taken out
+  const fp = path.join(res, 'xml/file_paths.xml'), fx = fs.readFileSync(fp, 'utf8');
+  if (!/<external-path[^>]*\/>/.test(fx)) throw new Error('external-path not found in file_paths.xml');
+  fs.writeFileSync(fp, fx.replace(/\s*<external-path[^>]*\/>/g, ''));
   // versionCode has to grow with every upload, so it follows the build number
   const g = path.join(__dirname, 'android/app/build.gradle'), n = process.env.GITHUB_RUN_NUMBER || '1';
   fs.writeFileSync(g, fs.readFileSync(g, 'utf8').replace(/versionCode \d+/, 'versionCode ' + n).replace(/versionName "[^"]*"/, `versionName "1.0.${n}"`));
